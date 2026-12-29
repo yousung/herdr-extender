@@ -1,0 +1,19 @@
+{
+  "place": "none",
+  "title": "Routines · Bots",
+  "overlay": {
+    "kind": "dialog",
+    "width": 0.92,
+    "height": 0.9
+  },
+  "palette": [
+    {
+      "title": "Routines · Bots",
+      "command": "mod.open",
+      "args": {
+        "name": "herdr-extender"
+      },
+      "words": "루틴 봇 bots routines automation schedule cron 자동화"
+    }
+  ]
+}

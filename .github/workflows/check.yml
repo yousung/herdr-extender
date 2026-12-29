@@ -1,0 +1,24 @@
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest] # Newer Ubuntu images have no Python 3.9.
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - run: python3 -m unittest discover -s tests -t .
+        env:
+          PYTHONPATH: lib
+      - run: python3 scripts/check_locales.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/screens.test.js tests/bot-settings.test.js
